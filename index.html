@@ -275,20 +275,28 @@
     .brand-slide {
       position: relative;
       z-index: 8;
-      min-height: 100vh;
-      min-height: 100dvh;
+      height: 220vh;
+      background: var(--purple);
+    }
+
+    .brand-stage {
+      position: sticky;
+      top: 0;
+      width: 100%;
+      height: 100vh;
+      height: 100dvh;
       display: flex;
       flex-direction: column;
       align-items: center;
       justify-content: center;
-      padding: clamp(36px, 6vw, 72px) 24px;
+      padding: clamp(32px, 5vw, 64px) 24px;
       background: radial-gradient(circle at 50% 42%, #471659 0%, var(--purple) 54%, #18061f 100%);
       color: var(--cream);
       overflow: hidden;
       isolation: isolate;
     }
 
-    .brand-slide::before {
+    .brand-stage::before {
       content: '';
       position: absolute;
       inset: 0;
@@ -329,7 +337,7 @@
       flex-direction: column;
       align-items: center;
       text-align: center;
-      max-width: min(860px, 100%);
+      max-width: min(920px, 100%);
     }
 
     .brand-emblem-wrap {
@@ -337,7 +345,8 @@
       display: flex;
       align-items: center;
       justify-content: center;
-      margin-bottom: clamp(18px, 3.2vh, 30px);
+      margin-bottom: clamp(14px, 2.6vh, 26px);
+      will-change: transform, opacity;
     }
 
     .brand-emblem-wrap::before {
@@ -354,23 +363,46 @@
       position: relative;
       z-index: 1;
       display: block;
-      width: clamp(104px, 17vw, 184px);
+      width: clamp(88px, 14vh, 164px);
       height: auto;
       object-fit: contain;
       filter: drop-shadow(0 0 26px rgba(255, 191, 34, 0.48)) drop-shadow(0 14px 30px rgba(10, 2, 14, 0.72));
       user-select: none;
     }
 
-    .brand-wordmark {
-      margin: 0;
+    .wordmark-row {
+      display: inline-flex;
+      align-items: baseline;
+      justify-content: center;
       font-family: var(--font-display);
       font-weight: 800;
-      font-size: clamp(38px, 10vw, 108px);
+      font-size: clamp(36px, 9.6vw, 108px);
       line-height: 0.96;
       letter-spacing: -0.03em;
       color: var(--yellow);
-      text-shadow: 0 0 36px rgba(255, 191, 34, 0.36), 0 10px 28px rgba(0, 0, 0, 0.45);
+      text-shadow: 0 0 36px rgba(255, 191, 34, 0.42), 0 8px 28px rgba(0, 0, 0, 0.52);
       user-select: none;
+    }
+
+    .wordmark-s {
+      display: inline-block;
+      transform-origin: center;
+      will-change: transform, opacity;
+    }
+
+    .wordmark-rest {
+      display: inline-flex;
+      max-width: 0;
+      opacity: 0;
+      overflow: hidden;
+      will-change: max-width, opacity;
+    }
+
+    .wordmark-letter {
+      display: inline-block;
+      opacity: 0;
+      transform: translate3d(0, 22px, 0) scale(0.92);
+      will-change: transform, opacity;
     }
 
     .brand-sub {
@@ -379,6 +411,9 @@
       flex-direction: column;
       align-items: center;
       gap: 9px;
+      opacity: 0;
+      transform: translate3d(0, 14px, 0);
+      will-change: opacity, transform;
     }
 
     .brand-kicker {
@@ -400,32 +435,15 @@
       color: rgba(255, 249, 235, 0.88);
     }
 
-    @media (prefers-reduced-motion: no-preference) {
-      .brand-slide .brand-reveal {
-        opacity: 0;
-        transform: translate3d(0, 24px, 0) scale(0.97);
-        transition:
-          opacity 0.7s cubic-bezier(0.22, 1, 0.36, 1),
-          transform 0.7s cubic-bezier(0.22, 1, 0.36, 1);
-        will-change: opacity, transform;
-      }
-
-      .brand-slide.is-revealed .brand-reveal {
-        opacity: 1;
-        transform: translate3d(0, 0, 0) scale(1);
-      }
-
-      .brand-slide.is-revealed .brand-d1 {
-        transition-delay: 0.05s;
-      }
-
-      .brand-slide.is-revealed .brand-d2 {
-        transition-delay: 0.16s;
-      }
-
-      .brand-slide.is-revealed .brand-d3 {
-        transition-delay: 0.28s;
-      }
+    /* Smooth Yellow Transition Veil into Homepage */
+    .handoff-veil {
+      position: absolute;
+      inset: 0;
+      z-index: 10;
+      pointer-events: none;
+      background: var(--yellow);
+      opacity: 0;
+      will-change: opacity;
     }
 
     /* =========================================================
@@ -921,7 +939,6 @@
         display: none !important;
       }
 
-      .brand-slide .brand-reveal,
       .homepage-shell .reveal-item {
         opacity: 1 !important;
         transform: none !important;
@@ -975,18 +992,26 @@
     </div>
   </section>
 
-  <!-- Dedicated Purple Finale / Brand Slide (S Symbol Above SYNERGY) -->
+  <!-- Dedicated Purple Finale / Brand Slide (S Symbol Above Animated SYNERGY) -->
   <section class="brand-slide" id="brand-slide" aria-label="Synergy brand introduction">
-    <div class="brand-ring" aria-hidden="true"></div>
-    <div class="brand-content">
-      <div class="brand-emblem-wrap brand-reveal brand-d1">
-        <img class="brand-emblem" id="brand-emblem" alt="Synergy S emblem">
+    <div class="brand-stage" id="brand-stage">
+      <div class="brand-ring" aria-hidden="true"></div>
+      <div class="brand-content">
+        <div class="brand-emblem-wrap" id="brand-emblem-wrap">
+          <img class="brand-emblem" id="brand-emblem" alt="Synergy S emblem">
+        </div>
+        <div class="wordmark-row" id="wordmark-row" aria-label="SYNERGY">
+          <span class="wordmark-s" id="wordmark-s">S</span><span class="wordmark-rest" id="wordmark-rest"><span
+              class="wordmark-letter">Y</span><span class="wordmark-letter">N</span><span
+              class="wordmark-letter">E</span><span class="wordmark-letter">R</span><span
+              class="wordmark-letter">G</span><span class="wordmark-letter">Y</span></span>
+        </div>
+        <div class="brand-sub" id="brand-sub">
+          <span class="brand-kicker">WELCOME TO SYNERGY</span>
+          <p class="brand-tagline">ONE COMMUNITY. MANY MINDS. ONE SYNERGY.</p>
+        </div>
       </div>
-      <h2 class="brand-wordmark brand-reveal brand-d2">SYNERGY</h2>
-      <div class="brand-sub brand-reveal brand-d3">
-        <span class="brand-kicker">WELCOME TO SYNERGY</span>
-        <p class="brand-tagline">ONE COMMUNITY. MANY MINDS. ONE SYNERGY.</p>
-      </div>
+      <div class="handoff-veil" id="handoff-veil" aria-hidden="true"></div>
     </div>
   </section>
 
@@ -1077,7 +1102,13 @@
       const preloaderMeta = document.getElementById('preloader-meta');
       const storyTrack = document.getElementById('story-track');
       const brandSlide = document.getElementById('brand-slide');
+      const brandEmblemWrap = document.getElementById('brand-emblem-wrap');
       const brandEmblem = document.getElementById('brand-emblem');
+      const wordmarkS = document.getElementById('wordmark-s');
+      const wordmarkRest = document.getElementById('wordmark-rest');
+      const wordmarkLetters = Array.from(document.querySelectorAll('.wordmark-letter'));
+      const brandSub = document.getElementById('brand-sub');
+      const handoffVeil = document.getElementById('handoff-veil');
       const canvas = document.getElementById('story-canvas');
       const ctx = canvas.getContext('2d', { alpha: false });
       const progressFill = document.getElementById('story-progress-fill');
@@ -1352,6 +1383,39 @@
         }
       }
 
+      function updateBrandFinale(y) {
+        const brandStart = brandSlide.offsetTop;
+        const brandScrollable = Math.max(1, brandSlide.offsetHeight - window.innerHeight);
+        const b = clamp((y - brandStart) / brandScrollable, 0, 1);
+
+        const emblemT = smoothstep(0.0, 0.18, b);
+        const emblemScale = 1.08 - emblemT * 0.08;
+        brandEmblemWrap.style.transform = `scale(${emblemScale.toFixed(3)})`;
+
+        const expand = smoothstep(0.08, 0.50, b);
+        wordmarkRest.style.maxWidth = `${(expand * 800).toFixed(1)}px`;
+        wordmarkRest.style.opacity = clamp(expand * 1.4, 0, 1).toFixed(3);
+
+        const sScale = 1.25 - expand * 0.25;
+        wordmarkS.style.transform = `scale(${sScale.toFixed(3)})`;
+
+        wordmarkLetters.forEach((letter, idx) => {
+          const start = 0.10 + idx * 0.055;
+          const t = smoothstep(start, start + 0.15, b);
+          const ly = (1 - t) * 22;
+          const sc = 0.92 + t * 0.08;
+          letter.style.opacity = t.toFixed(3);
+          letter.style.transform = `translate3d(0, ${ly.toFixed(2)}px, 0) scale(${sc.toFixed(3)})`;
+        });
+
+        const subT = smoothstep(0.48, 0.70, b);
+        brandSub.style.opacity = subT.toFixed(3);
+        brandSub.style.transform = `translate3d(0, ${((1 - subT) * 14).toFixed(2)}px, 0)`;
+
+        const veilT = smoothstep(0.80, 0.98, b);
+        handoffVeil.style.opacity = veilT.toFixed(3);
+      }
+
       function paintScene(p, lookaheadDir) {
         if (p > 0.015) {
           scrollCue.classList.add('is-hidden');
@@ -1378,13 +1442,7 @@
         }
 
         updateCaptions(p);
-
-        const brandRect = brandSlide.getBoundingClientRect();
-        if (brandRect.top <= window.innerHeight * 0.68) {
-          brandSlide.classList.add('is-revealed');
-        } else if (brandRect.top > window.innerHeight * 0.98) {
-          brandSlide.classList.remove('is-revealed');
-        }
+        updateBrandFinale(virtualY);
 
         const homeRect = homepageShell.getBoundingClientRect();
         const pastIntro = homeRect.top <= window.innerHeight * 0.45;
@@ -1476,9 +1534,12 @@
           // Video-paced playback (30 FPS) through final S frame
           baseMs = (frameDelta / CONFIG.videoFps) * 1000;
           baseMs = clamp(baseMs, 1280, 5600);
+        } else if (toY > brandSlide.offsetTop && toY < homepageShell.offsetTop) {
+          // Animated S -> SYNERGY wordmark expansion inside purple brand slide
+          baseMs = 1650;
         } else {
-          // Smooth slide transitions: final S frame <-> purple brand slide <-> #home
-          baseMs = 820;
+          // Smooth slide transitions: brand slide <-> #home
+          baseMs = 850;
         }
 
         return isExtreme
@@ -1564,7 +1625,9 @@
         const scrollable = getScrollableIntroHeight();
         const homeTop = homepageShell.getBoundingClientRect().top;
         const introCpYs = CONFIG.checkpoints.map((cp) => Math.round(cp * scrollable));
-        const allStops = [...introCpYs, brandSlide.offsetTop, homepageShell.offsetTop];
+        const brandScrollable = Math.max(1, brandSlide.offsetHeight - window.innerHeight);
+        const brandSettleY = brandSlide.offsetTop + Math.round(brandScrollable * 0.76);
+        const allStops = [...introCpYs, brandSettleY, homepageShell.offsetTop];
 
         if (dir > 0) {
           if (homeTop <= 40) return null;
