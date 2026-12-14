@@ -109,7 +109,7 @@
        ========================================================= */
     .story-track {
       position: relative;
-      height: 760vh;
+      height: 800vh;
       background: var(--purple-deep);
       z-index: 1;
     }
@@ -270,111 +270,162 @@
     }
 
     /* =========================================================
-       FINALE: S -> SYNERGY ANIMATED REVEAL
+       PART A2 — DEDICATED PURPLE FINALE / BRAND SLIDE (#brand-slide)
        ========================================================= */
-    .finale-overlay {
-      position: absolute;
-      inset: 0;
-      z-index: 20;
+    .brand-slide {
+      position: relative;
+      z-index: 8;
+      min-height: 100vh;
+      min-height: 100dvh;
       display: flex;
       flex-direction: column;
       align-items: center;
       justify-content: center;
-      padding: 24px;
-      pointer-events: none;
-      opacity: 0;
-      will-change: opacity;
+      padding: clamp(36px, 6vw, 72px) 24px;
+      background: radial-gradient(circle at 50% 42%, #471659 0%, var(--purple) 54%, #18061f 100%);
+      color: var(--cream);
+      overflow: hidden;
+      isolation: isolate;
     }
 
-    .finale-backdrop {
+    .brand-slide::before {
+      content: '';
       position: absolute;
       inset: 0;
-      background: radial-gradient(circle at 50% 48%, rgba(46, 13, 58, 0.76) 0%, rgba(20, 5, 26, 0.88) 58%, rgba(12, 2, 16, 0.96) 100%);
-      opacity: 0;
-      will-change: opacity;
+      z-index: 0;
+      pointer-events: none;
+      background-image:
+        radial-gradient(circle at 50% 40%, rgba(255, 191, 34, 0.15) 0%, transparent 46%),
+        linear-gradient(to right, rgba(255, 191, 34, 0.04) 1px, transparent 1px),
+        linear-gradient(to bottom, rgba(255, 191, 34, 0.04) 1px, transparent 1px);
+      background-size: 100% 100%, 64px 64px, 64px 64px;
     }
 
-    .finale-content {
+    .brand-ring {
+      position: absolute;
+      left: 50%;
+      top: 50%;
+      width: clamp(320px, 54vw, 640px);
+      height: clamp(320px, 54vw, 640px);
+      transform: translate(-50%, -50%);
+      border-radius: 50%;
+      border: 1.5px dashed rgba(255, 191, 34, 0.14);
+      pointer-events: none;
+      z-index: 0;
+    }
+
+    .brand-ring::after {
+      content: '';
+      position: absolute;
+      inset: 44px;
+      border-radius: 50%;
+      border: 1px solid rgba(255, 249, 235, 0.08);
+    }
+
+    .brand-content {
       position: relative;
       z-index: 2;
       display: flex;
       flex-direction: column;
       align-items: center;
       text-align: center;
+      max-width: min(860px, 100%);
     }
 
-    .wordmark-row {
-      display: inline-flex;
-      align-items: baseline;
+    .brand-emblem-wrap {
+      position: relative;
+      display: flex;
+      align-items: center;
       justify-content: center;
-      font-family: var(--font-display);
-      font-weight: 800;
-      font-size: clamp(40px, 10.5vw, 116px);
-      line-height: 0.96;
-      letter-spacing: -0.03em;
-      color: var(--yellow);
-      text-shadow: 0 0 36px rgba(255, 191, 34, 0.45), 0 8px 28px rgba(0, 0, 0, 0.55);
+      margin-bottom: clamp(18px, 3.2vh, 30px);
+    }
+
+    .brand-emblem-wrap::before {
+      content: '';
+      position: absolute;
+      width: 150%;
+      height: 150%;
+      border-radius: 50%;
+      background: radial-gradient(circle, rgba(255, 191, 34, 0.24) 0%, rgba(255, 191, 34, 0.06) 45%, transparent 72%);
+      pointer-events: none;
+    }
+
+    .brand-emblem {
+      position: relative;
+      z-index: 1;
+      display: block;
+      width: clamp(104px, 17vw, 184px);
+      height: auto;
+      object-fit: contain;
+      filter: drop-shadow(0 0 26px rgba(255, 191, 34, 0.48)) drop-shadow(0 14px 30px rgba(10, 2, 14, 0.72));
       user-select: none;
     }
 
-    .wordmark-s {
-      display: inline-block;
-      transform-origin: center;
-      will-change: transform, opacity;
+    .brand-wordmark {
+      margin: 0;
+      font-family: var(--font-display);
+      font-weight: 800;
+      font-size: clamp(38px, 10vw, 108px);
+      line-height: 0.96;
+      letter-spacing: -0.03em;
+      color: var(--yellow);
+      text-shadow: 0 0 36px rgba(255, 191, 34, 0.36), 0 10px 28px rgba(0, 0, 0, 0.45);
+      user-select: none;
     }
 
-    .wordmark-rest {
-      display: inline-flex;
-      overflow: hidden;
-      will-change: max-width, opacity;
-    }
-
-    .wordmark-letter {
-      display: inline-block;
-      opacity: 0;
-      transform: translate3d(0, 22px, 0) scale(0.92);
-      will-change: transform, opacity;
-    }
-
-    .finale-sub {
-      margin-top: clamp(18px, 3vh, 28px);
+    .brand-sub {
+      margin-top: clamp(16px, 2.8vh, 26px);
       display: flex;
       flex-direction: column;
       align-items: center;
-      gap: 8px;
-      opacity: 0;
-      transform: translate3d(0, 14px, 0);
-      will-change: opacity, transform;
+      gap: 9px;
     }
 
-    .finale-kicker {
+    .brand-kicker {
       font-family: var(--font-mono);
-      font-size: clamp(11px, 1.5vw, 13px);
+      font-size: clamp(11px, 1.5vw, 14px);
       font-weight: 600;
       letter-spacing: 0.28em;
       text-transform: uppercase;
       color: var(--yellow);
     }
 
-    .finale-tagline {
+    .brand-tagline {
       margin: 0;
       font-family: var(--font-mono);
-      font-size: clamp(10px, 1.3vw, 12px);
+      font-size: clamp(10px, 1.3vw, 12.5px);
       font-weight: 400;
       letter-spacing: 0.2em;
       text-transform: uppercase;
-      color: rgba(255, 249, 235, 0.85);
+      color: rgba(255, 249, 235, 0.88);
     }
 
-    /* Smooth Transition Veil into Homepage */
-    .handoff-veil {
-      position: absolute;
-      inset: 0;
-      z-index: 28;
-      pointer-events: none;
-      background: var(--yellow);
-      opacity: 0;
-      will-change: opacity;
+    @media (prefers-reduced-motion: no-preference) {
+      .brand-slide .brand-reveal {
+        opacity: 0;
+        transform: translate3d(0, 24px, 0) scale(0.97);
+        transition:
+          opacity 0.7s cubic-bezier(0.22, 1, 0.36, 1),
+          transform 0.7s cubic-bezier(0.22, 1, 0.36, 1);
+        will-change: opacity, transform;
+      }
+
+      .brand-slide.is-revealed .brand-reveal {
+        opacity: 1;
+        transform: translate3d(0, 0, 0) scale(1);
+      }
+
+      .brand-slide.is-revealed .brand-d1 {
+        transition-delay: 0.05s;
+      }
+
+      .brand-slide.is-revealed .brand-d2 {
+        transition-delay: 0.16s;
+      }
+
+      .brand-slide.is-revealed .brand-d3 {
+        transition-delay: 0.28s;
+      }
     }
 
     /* =========================================================
@@ -864,11 +915,13 @@
 
       .preloader,
       .story-track,
+      .brand-slide,
       .skip-intro-btn,
       .replay-btn {
         display: none !important;
       }
 
+      .brand-slide .brand-reveal,
       .homepage-shell .reveal-item {
         opacity: 1 !important;
         transform: none !important;
@@ -909,36 +962,31 @@
           <p class="caption-line">It started with a gap.</p>
         </article>
 
-        <article class="story-caption" data-in="0.26" data-out="0.44">
+        <article class="story-caption" data-in="0.25" data-out="0.44">
           <span class="caption-index">02 / THE RISING</span>
           <p class="caption-line">An abandoned name became a shared starting point.</p>
         </article>
 
-        <article class="story-caption" data-in="0.48" data-out="0.70">
+        <article class="story-caption" data-in="0.47" data-out="0.68">
           <span class="caption-index">03 / THE DOORWAY</span>
           <p class="caption-line">A place to belong. Built by curiosity.</p>
         </article>
       </div>
+    </div>
+  </section>
 
-      <!-- Finale: S -> SYNERGY Reveal -->
-      <div class="finale-overlay" id="finale-overlay" aria-hidden="true">
-        <div class="finale-backdrop" id="finale-backdrop"></div>
-        <div class="finale-content">
-          <div class="wordmark-row" id="wordmark-row">
-            <span class="wordmark-s" id="wordmark-s">S</span><span class="wordmark-rest" id="wordmark-rest"><span
-                class="wordmark-letter">Y</span><span class="wordmark-letter">N</span><span
-                class="wordmark-letter">E</span><span class="wordmark-letter">R</span><span
-                class="wordmark-letter">G</span><span class="wordmark-letter">Y</span></span>
-          </div>
-          <div class="finale-sub" id="finale-sub">
-            <span class="finale-kicker">WELCOME TO SYNERGY</span>
-            <p class="finale-tagline">ONE COMMUNITY. MANY MINDS. ONE SYNERGY.</p>
-          </div>
-        </div>
+  <!-- Dedicated Purple Finale / Brand Slide (S Symbol Above SYNERGY) -->
+  <section class="brand-slide" id="brand-slide" aria-label="Synergy brand introduction">
+    <div class="brand-ring" aria-hidden="true"></div>
+    <div class="brand-content">
+      <div class="brand-emblem-wrap brand-reveal brand-d1">
+        <img class="brand-emblem" id="brand-emblem" alt="Synergy S emblem">
       </div>
-
-      <!-- Smooth Yellow Crossfade Veil into #home -->
-      <div class="handoff-veil" id="handoff-veil" aria-hidden="true"></div>
+      <h2 class="brand-wordmark brand-reveal brand-d2">SYNERGY</h2>
+      <div class="brand-sub brand-reveal brand-d3">
+        <span class="brand-kicker">WELCOME TO SYNERGY</span>
+        <p class="brand-tagline">ONE COMMUNITY. MANY MINDS. ONE SYNERGY.</p>
+      </div>
     </div>
   </section>
 
@@ -1000,15 +1048,15 @@
       }
 
       const CONFIG = {
-        laptop: { folder: 'frames/laptop', total: 510 },
-        phone: { folder: 'frames/phone', total: 481 },
+        laptop: { folder: 'frames/laptop', total: 555 },
+        phone: { folder: 'frames/phone', total: 555 },
         preloadBatchFirst: 35,
-        scrubEnd: 0.84,
+        scrubEnd: 0.94,
         requiredScrolls: 3,
-        checkpoints: [0, 0.185, 0.37, 0.59, 0.945],
+        checkpoints: [0, 0.18, 0.37, 0.58, 0.97],
         // Mode 1: Smooth manual scroll damping
         manualDamping: 8.2,
-        // Mode 2: Long / fast single scroll -> 1.25x video-speed segment playback (30 FPS)
+        // Mode 2: Long / fast single scroll -> video-speed segment playback (30 FPS)
         videoFps: 30,
         wheelFastDelta: 58,
         wheelLongSum: 120,
@@ -1028,6 +1076,8 @@
       const preloaderBar = document.getElementById('preloader-bar');
       const preloaderMeta = document.getElementById('preloader-meta');
       const storyTrack = document.getElementById('story-track');
+      const brandSlide = document.getElementById('brand-slide');
+      const brandEmblem = document.getElementById('brand-emblem');
       const canvas = document.getElementById('story-canvas');
       const ctx = canvas.getContext('2d', { alpha: false });
       const progressFill = document.getElementById('story-progress-fill');
@@ -1035,19 +1085,16 @@
       const skipBtn = document.getElementById('skip-intro-btn');
       const replayBtn = document.getElementById('replay-btn');
 
+      const clubLogoImg = homepageShell.querySelector('.logo img');
+      if (clubLogoImg && brandEmblem) {
+        brandEmblem.src = clubLogoImg.src;
+      }
+
       const captions = Array.from(document.querySelectorAll('.story-caption')).map((el) => ({
         el,
         inAt: parseFloat(el.dataset.in),
         outAt: parseFloat(el.dataset.out)
       }));
-
-      const finaleOverlay = document.getElementById('finale-overlay');
-      const finaleBackdrop = document.getElementById('finale-backdrop');
-      const wordmarkS = document.getElementById('wordmark-s');
-      const wordmarkRest = document.getElementById('wordmark-rest');
-      const wordmarkLetters = Array.from(document.querySelectorAll('.wordmark-letter'));
-      const finaleSub = document.getElementById('finale-sub');
-      const handoffVeil = document.getElementById('handoff-veil');
 
       let currentMode = null;
       let totalFrames = 0;
@@ -1244,11 +1291,12 @@
 
         if (mode !== currentMode) return;
 
-        // Preload checkpoint frames early
+        // Preload checkpoint frames and final S emblem frame early
         CONFIG.checkpoints.forEach((cp) => {
           const idx = Math.min(totalFrames - 1, Math.round(clamp(cp / CONFIG.scrubEnd, 0, 1) * (totalFrames - 1)));
           loadSingleFrame(mode, idx);
         });
+        loadSingleFrame(mode, totalFrames - 1);
 
         if (showLoader) {
           const firstIdx = findNearestLoaded(0);
@@ -1304,50 +1352,11 @@
         }
       }
 
-      function updateFinale(p) {
-        if (p < 0.82) {
-          finaleOverlay.style.opacity = '0';
-          handoffVeil.style.opacity = '0';
-          return;
-        }
-
-        const fAppear = smoothstep(0.83, 0.87, p);
-        finaleOverlay.style.opacity = fAppear.toFixed(3);
-        finaleBackdrop.style.opacity = smoothstep(0.84, 0.90, p).toFixed(3);
-
-        const expand = smoothstep(0.865, 0.935, p);
-        wordmarkRest.style.maxWidth = `${(expand * 720).toFixed(1)}px`;
-        wordmarkRest.style.opacity = clamp(expand * 1.4, 0, 1).toFixed(3);
-
-        const sScale = 1.25 - expand * 0.25;
-        wordmarkS.style.transform = `scale(${sScale.toFixed(3)})`;
-
-        wordmarkLetters.forEach((letter, idx) => {
-          const start = 0.87 + idx * 0.008;
-          const t = smoothstep(start, start + 0.028, p);
-          const y = (1 - t) * 20;
-          const sc = 0.92 + t * 0.08;
-          letter.style.opacity = t.toFixed(3);
-          letter.style.transform = `translate3d(0, ${y.toFixed(2)}px, 0) scale(${sc.toFixed(3)})`;
-        });
-
-        const subT = smoothstep(0.92, 0.955, p);
-        finaleSub.style.opacity = subT.toFixed(3);
-        finaleSub.style.transform = `translate3d(0, ${((1 - subT) * 14).toFixed(2)}px, 0)`;
-
-        const veilT = smoothstep(0.965, 1.0, p);
-        handoffVeil.style.opacity = veilT.toFixed(3);
-      }
-
       function paintScene(p, lookaheadDir) {
         if (p > 0.015) {
           scrollCue.classList.add('is-hidden');
         } else {
           scrollCue.classList.remove('is-hidden');
-        }
-
-        if (!skipUnlocked && p >= 0.12) {
-          unlockSkipButton();
         }
 
         progressFill.style.transform = `scaleX(${p.toFixed(4)})`;
@@ -1369,7 +1378,13 @@
         }
 
         updateCaptions(p);
-        updateFinale(p);
+
+        const brandRect = brandSlide.getBoundingClientRect();
+        if (brandRect.top <= window.innerHeight * 0.68) {
+          brandSlide.classList.add('is-revealed');
+        } else if (brandRect.top > window.innerHeight * 0.98) {
+          brandSlide.classList.remove('is-revealed');
+        }
 
         const homeRect = homepageShell.getBoundingClientRect();
         const pastIntro = homeRect.top <= window.innerHeight * 0.45;
@@ -1458,12 +1473,12 @@
 
         let baseMs;
         if (frameDelta > 5) {
-          // 1.25x video pace (30 FPS) + settle allowance for S->SYNERGY finale
-          baseMs = (frameDelta / CONFIG.videoFps) * 1000 + (toP > CONFIG.scrubEnd ? 520 : 0);
-          baseMs = clamp(baseMs, 1280, 4960);
+          // Video-paced playback (30 FPS) through final S frame
+          baseMs = (frameDelta / CONFIG.videoFps) * 1000;
+          baseMs = clamp(baseMs, 1280, 5600);
         } else {
-          // Finale -> #home transition (1.25x)
-          baseMs = 760;
+          // Smooth slide transitions: final S frame <-> purple brand slide <-> #home
+          baseMs = 820;
         }
 
         return isExtreme
@@ -1545,37 +1560,26 @@
         return false;
       }
 
-      function getNextCheckpointY(dir, fromProgress) {
+      function getNextCheckpointY(dir, fromY) {
         const scrollable = getScrollableIntroHeight();
         const homeTop = homepageShell.getBoundingClientRect().top;
-        const p = fromProgress;
+        const introCpYs = CONFIG.checkpoints.map((cp) => Math.round(cp * scrollable));
+        const allStops = [...introCpYs, brandSlide.offsetTop, homepageShell.offsetTop];
 
         if (dir > 0) {
           if (homeTop <= 40) return null;
-          const nextCp = CONFIG.checkpoints.find((cp) => cp > p + 0.025);
-          if (nextCp !== undefined) {
-            return Math.round(nextCp * scrollable);
-          }
-          return homepageShell.offsetTop;
+          const nextY = allStops.find((stopY) => stopY > fromY + 40);
+          return nextY !== undefined ? nextY : null;
         } else {
-          if (homeTop >= -90 && homeTop <= 40) {
-            const lastCp = CONFIG.checkpoints[CONFIG.checkpoints.length - 1];
-            return Math.round(lastCp * scrollable);
-          }
-          if (homeTop > 40 && p > 0.02) {
-            const prevCandidates = CONFIG.checkpoints.filter((cp) => cp < p - 0.025);
-            const prevCp = prevCandidates.length ? prevCandidates[prevCandidates.length - 1] : 0;
-            return Math.round(prevCp * scrollable);
-          }
+          if (homeTop < -90) return null;
+          const prevCandidates = allStops.filter((stopY) => stopY < fromY - 40);
+          return prevCandidates.length ? prevCandidates[prevCandidates.length - 1] : null;
         }
-        return null;
       }
 
       function triggerSegmentStep(dir, isExtreme, forceFromEnd) {
-        const baseP = forceFromEnd && segmentAnim
-          ? getProgressAtY(segmentAnim.endY)
-          : getProgressAtY(virtualY);
-        const nextY = getNextCheckpointY(dir, baseP);
+        const baseY = forceFromEnd && segmentAnim ? segmentAnim.endY : virtualY;
+        const nextY = getNextCheckpointY(dir, baseY);
         if (nextY === null) return false;
 
         registerUserScroll();
@@ -1815,7 +1819,7 @@
         }
       }, { passive: true });
 
-      window.addEventListener('resize', () => {
+      function handleResize() {
         resizeCanvas();
         const maxY = getMaxScrollY();
         virtualY = clamp(virtualY, 0, maxY);
@@ -1829,6 +1833,11 @@
         } else {
           paintScene(getProgressAtY(virtualY), 1);
         }
+      }
+
+      window.addEventListener('resize', handleResize);
+      window.addEventListener('orientationchange', () => {
+        setTimeout(handleResize, 120);
       });
 
       skipBtn.addEventListener('click', () => {
@@ -1844,7 +1853,11 @@
       virtualY = window.scrollY || 0;
       targetY = virtualY;
       lastAppliedY = virtualY;
-      initMode(getMode(), true).then(() => {
+      const showInitialLoader = window.location.hash !== '#home';
+      if (!showInitialLoader) {
+        preloader.classList.add('is-hidden');
+      }
+      initMode(getMode(), showInitialLoader).then(() => {
         paintScene(getProgressAtY(virtualY), 1);
       });
     })();
